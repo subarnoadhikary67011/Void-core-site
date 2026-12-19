@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>VOID CORE — Your Discord, Upgraded</title>
+<style>
+:root{--bg:#080a14;--panel:#111528;--panel2:#151b33;--text:#f4f6ff;--muted:#9aa4c4;--accent:#8b5cf6;--cyan:#38bdf8;--line:rgba(160,174,220,.15);--shadow:0 20px 70px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(91,61,190,.22),transparent 35%),radial-gradient(ellipse at 0% 40%,rgba(14,165,233,.09),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(8,10,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.8px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;box-shadow:0 0 28px #8b5cf655;font-size:20px}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}.nav-actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 17px;color:var(--text);background:rgba(255,255,255,.05);font-weight:700;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px);border-color:#9b83ff;box-shadow:0 8px 28px #8b5cf622}.primary{border:0;background:linear-gradient(110deg,#7c3aed,#2563eb);box-shadow:0 8px 30px #6d42db44}.primary:hover{filter:brightness(1.12)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
+.hero{padding:92px 0 76px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px;min-height:570px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#c4b5fd;background:#8b5cf61c;border:1px solid #8b5cf644;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80}
+h1{font-size:clamp(48px,7vw,78px);line-height:1.02;letter-spacing:-3px;margin:22px 0 18px}h1 span{background:linear-gradient(100deg,#c4b5fd,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:17px;max-width:570px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.micro{font-size:12px;color:#7883a6;margin-top:18px}
+.bot-art{position:relative;display:grid;place-items:center;min-height:360px}.orb{width:min(330px,75vw);aspect-ratio:1;border-radius:35%;background:radial-gradient(circle at 35% 25%,#a78bfa,#4f46e5 42%,#11152e 75%);box-shadow:0 0 90px #7047df55,inset 0 0 50px #c4b5fd33;transform:rotate(-8deg);display:grid;place-items:center;border:1px solid #c4b5fd55}.orb-inner{width:67%;aspect-ratio:1;border:2px solid #ffffff99;border-radius:30%;display:grid;place-items:center;font-size:100px;color:white;text-shadow:0 0 35px white;transform:rotate(8deg)}.float{position:absolute;background:#141a31;border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px}.float b{display:block;font-size:15px}.f1{top:25px;right:0}.f2{bottom:35px;left:0}
+section{padding:72px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.kicker{color:#a78bfa;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px}.section-head h2{font-size:clamp(30px,4vw,43px);line-height:1.15;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}.stat,.feature,.command,.faq-item{background:linear-gradient(145deg,#141a30dd,#0e1223);border:1px solid var(--line);border-radius:18px;padding:22px}.stat{text-align:center}.stat strong{display:block;font-size:27px}.stat span{color:var(--muted);font-size:13px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature .ico{width:43px;height:43px;border-radius:13px;background:#8b5cf622;display:grid;place-items:center;font-size:21px;margin-bottom:14px}.feature h3{margin:0 0 6px}.feature p{margin:0;color:var(--muted);font-size:14px}
+.commands{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.command{display:flex;justify-content:space-between;align-items:center;gap:12px}.command code{color:#c4b5fd;font-size:14px}.command small{display:block;color:var(--muted);margin-top:4px}.copy{background:#ffffff0b;border:1px solid var(--line);color:#dbe4ff;border-radius:9px;padding:8px 11px;font-size:12px}
+.cta{background:linear-gradient(115deg,#21164a,#10294a);border:1px solid #8b5cf655;border-radius:25px;padding:42px;text-align:center;box-shadow:var(--shadow)}.cta h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px}.cta p{color:#c0c8e3;margin:0 0 22px}
+.faq{max-width:780px;margin:auto;display:grid;gap:11px}.faq-item{padding:0;overflow:hidden}.faq-q{width:100%;background:none;border:0;color:white;text-align:left;padding:18px 20px;display:flex;justify-content:space-between;font-weight:750}.faq-a{display:none;color:var(--muted);padding:0 20px 18px;font-size:14px}.faq-item.open .faq-a{display:block}.faq-item.open .plus{transform:rotate(45deg)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202943;border:1px solid #8b5cf6;border-radius:12px;padding:10px 16px;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.light{--bg:#eef1ff;--panel:#fff;--panel2:#fff;--text:#171a2c;--muted:#5e6682;--line:rgba(40,50,90,.16);background:radial-gradient(ellipse at 75% 0%,#d9d0ff,transparent 38%),#eef1ff}.light header{background:#eef1ffdd}.light .float,.light .stat,.light .feature,.light .command,.light .faq-item{background:#ffffffd9}.light .btn{color:#171a2c}.light .faq-q{color:#171a2c}.light .cta{color:white}
+@media(max-width:760px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#0d1122;padding:18px 5%;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.menu{display:block}.nav-actions .primary{display:none}.hero{grid-template-columns:1fr;padding:65px 0 40px;text-align:center;gap:25px}.lead{margin:auto}.hero-buttons{justify-content:center}.bot-art{min-height:290px}.orb{width:245px}.orb-inner{font-size:75px}.f1{right:2%}.f2{left:2%}.features{grid-template-columns:1fr 1fr}.commands{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:15px 8px}.stat strong{font-size:22px}.cta{padding:30px 18px}}
+@media(max-width:460px){.features{grid-template-columns:1fr}.brand{font-size:14px}.nav{height:68px}.navlinks{top:68px}h1{letter-spacing:-2px}.float{font-size:11px;padding:9px 11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="logo">◈</span><span>VOID CORE</span></a>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#features">Features</a><a href="#commands">Commands</a><a href="#faq">FAQ</a></nav>
+<div class="nav-actions"><button class="btn" id="themeBtn" aria-label="Toggle theme">☼</button><a class="btn" href="https://discord.gg/muH8Up4VF" target="_blank" rel="noopener">◉ Support</a><a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1549015130853871656" target="_blank" rel="noopener">＋ Add Bot</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
+</div></header>
+<main>
+<div class="wrap hero" id="home">
+<div><div class="eyebrow"><span class="dot"></span> YOUR SERVER. YOUR POWER.</div>
+<h1>Meet <span>VOID CORE</span></h1>
+<p class="lead">Your all-in-one Discord companion. Explore useful tools, collect rewards, discover new activities and bring your community together.</p>
+<div class="hero-buttons"><a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1549015130853871656" target="_blank" rel="noopener">＋ Add to Discord <span>↗</span></a><a class="btn" href="https://discord.gg/muH8Up4VF" target="_blank" rel="noopener">◉ Join Support Server ↗</a></div>
+<div class="micro">POWERED BY COMMUNITY • BUILT FOR DISCORD</div></div>
+<div class="bot-art"><div class="orb"><div class="orb-inner">◈</div></div><div class="float f1">⚡ <b>All-in-one</b><span>Utility & fun</span></div><div class="float f2">❄️ <b>Seasonal events</b><span>Make every season special</span></div></div>
+</div>
+<div class="wrap stats"><div class="stat"><strong>🎮 Fun</strong><span>Games & community activities</span></div><div class="stat"><strong>🛠️ Utility</strong><span>Useful server tools</span></div><div class="stat"><strong>🎄 Events</strong><span>Seasonal experiences</span></div></div>
+<section id="features"><div class="wrap"><div class="section-head"><div class="kicker">What you get</div><h2>Everything your server needs</h2><p>Explore the tools that help make your Discord community more lively.</p></div>
+<div class="features">
+<div class="feature"><div class="ico">🪙</div><h3>Economy System</h3><p>Collect, manage and exchange your in-bot rewards.</p></div>
+<div class="feature"><div class="ico">🌍</div><h3>Zoo & Collection</h3><p>Explore the zoo, discover animals and grow your collection.</p></div>
+<div class="feature"><div class="ico">🎮</div><h3>Fun Commands</h3><p>Bring more fun and interaction to your community.</p></div>
+<div class="feature"><div class="ico">🛡️</div><h3>Moderation</h3><p>Helpful tools for keeping your server organized.</p></div>
+<div class="feature"><div class="ico">🎫</div><h3>Ticket Support</h3><p>Give members a clear way to ask for support.</p></div>
+<div class="feature"><div class="ico">⚙️</div><h3>Easy to Use</h3><p>Simple commands designed for a smooth experience.</p></div>
+</div></div></section>
+<section id="commands"><div class="wrap"><div class="section-head"><div class="kicker">Quick start</div><h2>Try a command</h2><p>Copy a command and use it in a server where VOID CORE is added.</p></div>
+<div class="commands">
+<div class="command"><div><code>!start</code><small>Get started and set up your profile</small></div><button class="copy" data-copy="!start">Copy</button></div>
+<div class="command"><div><code>!hunt</code><small>Go on a hunt and collect rewards</small></div><button class="copy" data-copy="!hunt">Copy</button></div>
+<div class="command"><div><code>!zoo</code><small>View your zoo and animal collection</small></div><button class="copy" data-copy="!zoo">Copy</button></div>
+<div class="command"><div><code>!daily</code><small>Claim your daily reward</small></div><button class="copy" data-copy="!daily">Copy</button></div>
+</div><p class="micro" style="text-align:center">Commands shown are examples and may depend on your bot's current setup.</p>
+</div></section>
+<section><div class="wrap"><div class="cta"><div class="kicker">Ready to begin?</div><h2>Bring VOID CORE to your server</h2><p>Invite the bot and start exploring its features.</p><div class="hero-buttons" style="justify-content:center"><a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1549015130853871656" target="_blank" rel="noopener">＋ Add VOID CORE ↗</a><a class="btn" href="https://discord.gg/muH8Up4VF" target="_blank" rel="noopener">◉ Join Support Server ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap"><div class="section-head"><div class="kicker">Need help?</div><h2>Frequently asked questions</h2><p>Quick answers to help you get started.</p></div><div class="faq">
+<div class="faq-item"><button class="faq-q">How do I invite VOID CORE?<span class="plus">＋</span></button><div class="faq-a">Click any “Add to Discord” button on this page, choose your server in Discord, and review the permissions before authorizing.</div></div>
+<div class="faq-item"><button class="faq-q">How do I use commands?<span class="plus">＋</span></button><div class="faq-a">Join a server where the bot is present and try one of the example commands above. Make sure the bot has permission to view and respond in that channel.</div></div>
+<div class="faq-item"><button class="faq-q">Are the statistics live?<span class="plus">＋</span></button><div class="faq-a">No. This starter website does not connect to a live bot API yet. Live server counts and status can be added later with a secure backend.</div></div>
+<div class="faq-item"><button class="faq-q">Where can I get support?<span class="plus">＋</span></button><div class="faq-a">Join the official VOID CORE support server here: <a href="https://discord.gg/muH8Up4VF" target="_blank" rel="noopener" style="color:#c4b5fd;text-decoration:underline">discord.gg/muH8Up4VF</a>.</div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> VOID CORE. All rights reserved.</span><span>Made for Discord communities · Not affiliated with Discord</span></div></footer>
+<div class="toast" id="toast">Copied!</div>
+<script>
+const invite='https://discord.com/oauth2/authorize?client_id=1549015130853871656';
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');document.getElementById('themeBtn').textContent=document.body.classList.contains('light')?'☾':'☼'});
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
+const toast=document.getElementById('toast');let toastTimer;
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent='Copied!';toast.textContent='Command copied to clipboard';toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800);setTimeout(()=>btn.textContent='Copy',1300)}catch(e){toast.textContent='Copy unavailable — select the command manually';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}}));
+</script>
+</body></html>
