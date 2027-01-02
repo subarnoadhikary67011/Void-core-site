@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<meta name="description" content="VOID CORE is an all-in-one Discord bot for economy, collectibles, seasonal events, profiles, support and server moderation.">
+<title>VOID CORE — The Community Powerhouse</title>
+<style>
+:root{--bg:#080611;--bg2:#0e0a19;--panel:#151022;--panel2:#1b1530;--line:#302448;--text:#f7f3ff;--muted:#b7accb;--purple:#a56bff;--violet:#713ee2;--pink:#e58bff;--gold:#f2c66d;--mint:#8ce4bd;--blue:#8bc9ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#42206b 0,transparent 42%),linear-gradient(180deg,#090612,#080611 60%);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#090612eF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(18px)}nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.18rem;font-weight:950;letter-spacing:2px;white-space:nowrap}.brand em{font-style:normal;color:var(--purple)}.navlinks{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.88rem}.navlinks a:hover{color:white}.navcta{display:flex;gap:9px;align-items:center}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:11px 17px;border-radius:12px;border:1px solid #ffffff24;background:#ffffff09;font-weight:800;font-size:.9rem;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--purple)}.btn.primary{border:0;background:linear-gradient(110deg,#7040d8,#a34ee8);box-shadow:0 8px 28px #8c4de544}.btn.gold{color:#251805;border:0;background:linear-gradient(110deg,#c48a32,#f4d17c)}
+.hero{padding:94px 0 74px;text-align:center;position:relative}.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;border:1px solid #a56bff55;background:#a56bff15;color:#decaff;font-size:.75rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(3rem,8vw,6.4rem);line-height:.99;letter-spacing:-4px;margin:24px 0 20px}.shine{background:linear-gradient(90deg,#fff 5%,#d1b2ff 48%,#f5d58e 95%);color:transparent;background-clip:text;-webkit-background-clip:text}.hero p{max-width:760px;margin:0 auto 28px;color:var(--muted);font-size:1.12rem}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.hero-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#d3c7e5;margin-top:27px;font-size:.84rem}.hero-meta span{display:flex;gap:7px;align-items:center}.hero-panel{max-width:920px;margin:52px auto 0;padding:22px;border:1px solid #62458c;background:linear-gradient(140deg,#1c1230dd,#100d1b);border-radius:22px;box-shadow:0 25px 90px #0007;text-align:left}.panel-top{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;color:#d9c9ef;font-weight:800}.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;background:#8d6ad1;border-radius:50%}.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px}.mini{background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:15px}.mini b{display:block;font-size:1rem}.mini small{color:var(--muted)}
+section{padding:76px 0}.section-head{text-align:center;max-width:760px;margin:0 auto 38px}.kicker{font-size:.72rem;font-weight:950;letter-spacing:2px;text-transform:uppercase;color:var(--pink)}h2{font-size:clamp(2rem,4.5vw,3.15rem);letter-spacing:-1.5px;line-height:1.12;margin:9px 0 12px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#1b1530,#110d1d);border:1px solid var(--line);border-radius:19px;padding:23px;min-width:0;position:relative;overflow:hidden}.card h3{font-size:1.08rem;margin:9px 0 5px}.card p{color:var(--muted);margin:0;font-size:.92rem}.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#a56bff1b;border:1px solid #a56bff36;font-size:1.35rem}.label{display:inline-block;margin-top:13px;border-radius:99px;padding:4px 9px;background:#a56bff1b;color:#d9c2ff;font-size:.67rem;font-weight:900;letter-spacing:.8px}.goldlabel{background:#f2c66d18;color:var(--gold)}.blueLabel{background:#8bc9ff18;color:var(--blue)}
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.feature-row .card{padding:27px}.feature-row ul,.plan ul{padding-left:19px;color:var(--muted);margin-bottom:0}.feature-row li,.plan li{padding:4px 0}.automod{border-color:#4d7d78;background:linear-gradient(145deg,#142b2b,#121020)}.automod .icon{background:#8ce4bd18;border-color:#8ce4bd44}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;align-items:stretch}.plan{display:flex;flex-direction:column}.plan.featured{border-color:#a56bff;box-shadow:0 0 0 1px #a56bff30,0 20px 65px #7b46cf25}.plan .price{font-size:2.35rem;font-weight:950;letter-spacing:-1.4px;margin:10px 0 0}.price small{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:0}.old{color:#8e829e;text-decoration:line-through;font-size:.9rem;margin-top:2px}.discount{display:inline-flex;align-self:flex-start;margin-top:9px;border-radius:99px;padding:5px 9px;background:#f2c66d1c;color:var(--gold);font-size:.72rem;font-weight:950}.plan ul{flex:1;margin:14px 0 19px}.plan .btn{width:100%}.plan h3{font-size:1.35rem;margin:9px 0 0}.plan .desc{color:var(--muted);font-size:.88rem}
+.payment{margin-top:22px;border:1px solid #3c3155;background:#100c1b;border-radius:20px;padding:24px}.payment-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.payment h3{margin:0;font-size:1.25rem}.payment p{margin:3px 0 0;color:var(--muted);font-size:.9rem}.paygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.paybox{border:1px solid var(--line);border-radius:14px;padding:17px;background:#ffffff06}.paybox b{display:block;font-size:1.05rem}.paybox strong{color:var(--gold);font-size:1.5rem}.paybox small{display:block;color:var(--muted)}
+.sale-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:27px;border-radius:22px;border:1px solid #8a6b39;background:radial-gradient(circle at 90% 10%,#68421f66,transparent 38%),linear-gradient(120deg,#24190f,#181023)}.sale-banner h3{font-size:1.55rem;margin:4px 0}.sale-banner p{color:#d6c7ad;margin:0}.sale-date{color:var(--gold);font-weight:900}
+.command-tools{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:19px}.filter{border:1px solid var(--line);background:#171124;color:var(--muted);padding:8px 13px;border-radius:99px;font-weight:800;cursor:pointer}.filter.active,.filter:hover{background:#8e5ce72b;border-color:#a56bff;color:white}.commands{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cmd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#151020;border:1px solid var(--line);border-radius:13px}.cmd code{font-size:.92rem;color:#d9bdff;font-weight:850}.cmd span{color:var(--muted);font-size:.83rem;text-align:right}.permission{max-width:850px;margin:20px auto 0;padding:15px 17px;border:1px solid #80683a;background:#211a10;border-radius:14px;color:#e8d6b3;font-size:.88rem}
+.season{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.season .card{padding:29px}.season-art{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,#5c3b8b 0,#1c1430 54%,#120d1d 100%);font-size:4rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:20px;border-radius:16px;background:#151020;border:1px solid var(--line)}.step b{color:var(--pink);font-size:.78rem;letter-spacing:1px}.step h3{margin:6px 0}.step p{margin:0;color:var(--muted);font-size:.9rem}
+.faq{max-width:850px;margin:auto}.faq details{border:1px solid var(--line);background:#151020;border-radius:14px;padding:16px 18px;margin:10px 0}.faq summary{font-weight:850;cursor:pointer}.faq p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.86rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot strong{color:white;font-size:1.05rem}.foot a:hover{color:white}
+@media(max-width:900px){.navlinks{display:none}.grid{grid-template-columns:repeat(2,1fr)}.tiers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}nav{height:66px}.navcta .btn:not(.primary){display:none}.hero{padding:70px 0 54px}.hero h1{letter-spacing:-2px}.hero-panel{margin-top:34px;padding:15px}.panel-grid,.grid,.feature-row,.tiers,.paygrid,.commands,.season,.steps{grid-template-columns:1fr}.panel-grid .mini:nth-child(n+3){display:none}section{padding:55px 0}.sale-banner{align-items:flex-start;flex-direction:column}.cmd{align-items:flex-start}.cmd span{text-align:right}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#top">◈ VOID <em>CORE</em></a>
+<div class="navlinks"><a href="#features">Features</a><a href="#automod">AutoMod</a><a href="#plus">PLUS</a><a href="#premium">PREMIUM</a><a href="#pricing">Pricing</a><a href="#commands">Commands</a></div>
+<div class="navcta"><a class="btn" href="https://discord.gg/QAFB4bxq4">Support</a><a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1549015130853871656">＋ Add Bot</a></div>
+</nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="pill">✦ THE COMMUNITY POWERHOUSE</div>
+<h1>More than a bot.<br><span class="shine">A whole experience.</span></h1>
+<p>Bring your Discord community to life with a rich economy, collectible adventures, seasonal worlds, customizable profiles, membership perks and practical server tools — all in VOID CORE.</p>
+<div class="actions"><a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1549015130853871656">＋ Invite VOID CORE</a><a class="btn" href="https://discord.gg/QAFB4bxq4">◉ Explore Support Server</a></div>
+<div class="hero-meta"><span>✦ Free features for everyone</span><span>👑 Optional Plus & Premium</span><span>🛡️ Server management tools</span></div>
+<div class="hero-panel"><div class="panel-top"><span>◈ VOID CORE · FEATURE OVERVIEW</span><span class="dots"><i></i><i></i><i></i></span></div><div class="panel-grid">
+<div class="mini"><b>💰 Economy</b><small>Cash · Core Shards</small></div><div class="mini"><b>🦁 Collections</b><small>Hunt · Zoo · Events</small></div><div class="mini"><b>🛡️ Server tools</b><small>AutoMod · Tickets</small></div>
+<div class="mini"><b>👤 Profiles</b><small>Free · Plus · Premium</small></div><div class="mini"><b>🎁 Rewards</b><small>Daily · Lootboxes</small></div><div class="mini"><b>❄ Seasonal</b><small>Limited-time worlds</small></div>
+</div></div>
+</div></section>
+<section id="features"><div class="wrap">
+<div class="section-head"><div class="kicker">The VOID CORE ecosystem</div><h2>One bot. More ways to play.</h2><p>Explore the systems that make everyday server activity more rewarding. Public features are available to regular members; selected extras are membership-exclusive.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">💰</div><h3>Economy & Wallet</h3><p>Earn Cash and Core Shards through supported activities. Check your balance, build up your wallet and use your currency across the bot's economy.</p><span class="label">PUBLIC FEATURE</span></article>
+<article class="card"><div class="icon">🎁</div><h3>Daily Rewards</h3><p>Come back for regular rewards and keep your progress moving with the bot's daily reward system.</p><span class="label">PUBLIC FEATURE</span></article>
+<article class="card"><div class="icon">🧭</div><h3>Hunt & Discover</h3><p>Explore the hunt system, discover collectibles and grow your personal collection as you play.</p><span class="label">PUBLIC FEATURE</span></article>
+<article class="card"><div class="icon">🦁</div><h3>Zoo & Collection</h3><p>Keep track of collected creatures and items, view your collection and show your progress to the community.</p><span class="label">PUBLIC FEATURE</span></article>
+<article class="card"><div class="icon">📦</div><h3>Mystery Lootboxes</h3><p>Open supported boxes to discover rewards. Special lootbox pools may be available through membership or seasonal events.</p><span class="label">REWARDS</span></article>
+<article class="card"><div class="icon">👤</div><h3>Member Profiles</h3><p>Showcase your identity, balances and membership status with profile features for regular, Plus and Premium members.</p><span class="label">PROFILE SYSTEM</span></article>
+<article class="card"><div class="icon">🎄</div><h3>Seasonal Chronicles</h3><p>Limited-time event currencies, collectible rarities, themed hunts, quests, keys and event rewards when a seasonal event is active.</p><span class="label">LIMITED EVENTS</span></article>
+<article class="card"><div class="icon">🔔</div><h3>Bot Notifications</h3><p>Stay informed about announcements, feature releases, maintenance notes and seasonal updates with VOID CORE notifications.</p><span class="label">COMMUNITY UPDATES</span></article>
+<article class="card"><div class="icon">🎫</div><h3>Ticket Support</h3><p>Give members a structured way to contact your support team and keep help requests organized.</p><span class="label">SERVER TOOL</span></article>
+</div></div></section>
+<section id="automod"><div class="wrap">
+<div class="section-head"><div class="kicker">Keep your community organized</div><h2>Server tools & AutoMod</h2><p>Practical moderation utilities alongside the fun features. Configuration controls stay protected.</p></div>
+<div class="feature-row">
+<article class="card automod"><div class="icon">🛡️</div><h3>AutoMod Setup</h3><p>Use the AutoMod setup flow to configure the moderation options supported by your VOID CORE release.</p><ul><li>Guided setup using <b>!automod setup</b></li><li>Designed for server moderation configuration</li><li>Helps admins manage their community rules</li><li>Use only the controls currently supported by the bot</li></ul><span class="label goldlabel">ADMIN CONFIGURATION</span></article>
+<article class="card"><div class="icon">🎟️</div><h3>Support & Moderation</h3><p>Organize member support and moderation workflows in your Discord server.</p><ul><li>Ticket-based support entry point</li><li>Moderation tools for authorized staff</li><li>Clear separation between member and staff actions</li><li>Support server for help and announcements</li></ul><span class="label">SERVER MANAGEMENT</span></article>
+</div>
+<div class="permission"><b>🔐 Permission note:</b> Regular members can use public VOID CORE commands, but <b>!automod setup</b> should be restricted to server owners or trusted staff with Manage Server/Admin permissions. Do not allow every member to change server-wide moderation settings.</div>
+</div></section>
+<section id="plus"><div class="wrap">
+<div class="section-head"><div class="kicker">A little extra</div><h2>VOID CORE <span class="shine">PLUS</span></h2><p>An accessible membership tier with profile identity, special rewards and extra collection perks.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">🪪</div><h3>PLUS Profile</h3><p>Give your profile a Plus identity with its membership presentation and badge.</p><span class="label">PLUS EXCLUSIVE</span></article>
+<article class="card"><div class="icon">🎁</div><h3>PLUS Lootbox</h3><p>Access the Plus lootbox and its dedicated reward pool when available in the bot.</p><span class="label">PLUS EXCLUSIVE</span></article>
+<article class="card"><div class="icon">✨</div><h3>Extra Member Perks</h3><p>Unlock additional Plus benefits and membership extras as they are released.</p><span class="label">PLUS EXCLUSIVE</span></article>
+</div></div></section>
+<section id="premium"><div class="wrap">
+<div class="section-head"><div class="kicker">The top tier</div><h2>VOID CORE <span class="shine">PREMIUM</span></h2><p>For members who want the most exclusive profile and feature experience in VOID CORE.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">👑</div><h3>Premium Badge & Title</h3><p>Display your active Premium membership with an exclusive badge and title on your profile.</p><span class="label goldlabel">PREMIUM ONLY</span></article>
+<article class="card"><div class="icon">🎨</div><h3>Premium Profile</h3><p>Show your membership identity, economy statistics and custom profile details in one dedicated view.</p><span class="label goldlabel">PREMIUM ONLY</span></article>
+<article class="card"><div class="icon">🖼️</div><h3>Premium Image Gallery</h3><p>Use <b>!images</b> to browse the exclusive gallery featuring five avatar designs and five banner designs.</p><span class="label goldlabel">PREMIUM ONLY</span></article>
+<article class="card"><div class="icon">⚡</div><h3>Early Feature Access</h3><p>Premium members can be offered early access to selected new features as they are released.</p><span class="label goldlabel">PREMIUM PERK</span></article>
+<article class="card"><div class="icon">🎁</div><h3>Special Rewards</h3><p>Access selected Premium rewards and member-only activities where supported by the current bot release.</p><span class="label goldlabel">PREMIUM PERK</span></article>
+<article class="card"><div class="icon">💜</div><h3>Exclusive Experience</h3><p>Stand out with Premium identity and selected customization options across the VOID CORE experience.</p><span class="label goldlabel">PREMIUM PERK</span></article>
+</div></div></section>
+<section id="pricing"><div class="wrap">
+<div class="section-head"><div class="kicker">Winter Sale · Membership offers</div><h2>Pick your level.</h2><p>Every INR membership plan below has 25% off the listed regular price during the Winter Sale.</p></div>
+<div class="tiers">
+<article class="card plan"><span class="label">STARTER</span><h3>Free</h3><p class="desc">A useful experience for every community member.</p><div class="price">₹0 <small>/ always</small></div><ul><li>Basic economy features</li><li>Daily rewards and hunting</li><li>Zoo and regular collection</li><li>Public commands and events</li></ul><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1549015130853871656">Add Bot</a></article>
+<article class="card plan"><span class="label">PLUS MEMBERSHIP</span><h3>⭐ PLUS Monthly</h3><p class="desc">More identity, rewards and member perks.</p><div class="old">₹49 / month</div><div class="price">₹36.75 <small>/ month</small></div><span class="discount">25% OFF · WINTER SALE</span><ul><li>PLUS Profile and badge</li><li>PLUS Lootbox access</li><li>Extra Plus benefits</li><li>Monthly membership</li></ul><a class="btn primary" href="https://discord.gg/QAFB4bxq4">Purchase via Support</a></article>
+<article class="card plan featured"><span class="label goldlabel">MOST EXCLUSIVE</span><h3>👑 PREMIUM Monthly</h3><p class="desc">The complete exclusive membership experience.</p><div class="old">₹99 / month</div><div class="price">₹74.25 <small>/ month</small></div><span class="discount">25% OFF · WINTER SALE</span><ul><li>Premium Profile and badge</li><li>Exclusive !images gallery</li><li>Premium customization</li><li>Selected special rewards</li><li>Early access to selected releases</li></ul><a class="btn gold" href="https://discord.gg/QAFB4bxq4">Purchase via Support</a></article>
+</div>
+<div class="tiers" style="margin-top:16px">
+<article class="card plan"><span class="label">YEARLY VALUE</span><h3>⭐ PLUS Yearly</h3><p class="desc">A full year of Plus membership.</p><div class="old">₹499 / year</div><div class="price">₹374.25 <small>/ year</small></div><span class="discount">25% OFF · WINTER SALE</span><ul><li>All listed PLUS monthly benefits</li><li>12-month membership period</li><li>One yearly payment</li></ul><a class="btn" href="https://discord.gg/QAFB4bxq4">Purchase via Support</a></article>
+<article class="card plan featured"><span class="label goldlabel">BEST YEARLY PREMIUM</span><h3>👑 PREMIUM Yearly</h3><p class="desc">A full year of Premium membership.</p><div class="old">₹999 / year</div><div class="price">₹749.25 <small>/ year</small></div><span class="discount">25% OFF · WINTER SALE</span><ul><li>All listed PREMIUM monthly benefits</li><li>12-month membership period</li><li>One yearly payment</li></ul><a class="btn gold" href="https://discord.gg/QAFB4bxq4">Purchase via Support</a></article>
+<article class="card plan"><span class="label">PAYMENT INFO</span><h3>How to purchase</h3><p class="desc">Get current payment instructions from the official support team.</p><div class="price">Official <small>support</small></div><ul><li>Ask about available payment methods</li><li>Confirm the final price before paying</li><li>Never share passwords or login codes</li></ul><a class="btn" href="https://discord.gg/QAFB4bxq4">Join Support Server</a></article>
+</div>
+<div class="payment">
+<div class="payment-head"><div><h3>🪙 Owo Currency Purchases</h3><p>Use Owo currency for membership purchases, subject to the bot's purchase process.</p></div><span class="discount">YEARLY OWO · 10% OFF</span></div>
+<div class="paygrid">
+<div class="paybox"><b>⭐ PLUS Monthly</b><strong>100K Owo</strong><small>Monthly membership</small></div>
+<div class="paybox"><b>👑 PREMIUM Monthly</b><strong>500K Owo</strong><small>Monthly membership</small></div>
+<div class="paybox"><b>⭐ PLUS Yearly</b><strong>1.08M Owo</strong><small>1.2M regular yearly total · 10% off</small></div>
+<div class="paybox"><b>👑 PREMIUM Yearly</b><strong>5.4M Owo</strong><small>6M regular yearly total · 10% off</small></div>
+</div>
+<p style="margin-top:14px">Yearly Owo prices are calculated from 12 monthly payments, with a 10% yearly discount. Confirm current availability and payment rules in the support server.</p>
+</div>
+<p style="color:var(--muted);font-size:.82rem;margin-top:14px">Sale calculations: ₹49 × 75% = ₹36.75; ₹99 × 75% = ₹74.25; ₹499 × 75% = ₹374.25; ₹999 × 75% = ₹749.25. Prices and payment routes are displayed for information; this page does not process payments or activate memberships.</p>
+</div></section>
+<section><div class="wrap"><div class="sale-banner"><div><div class="kicker">Limited-time offer</div><h3>❄ VOID CORE Winter Sale</h3><p>All INR membership plans: <b>25% off</b>. Owo yearly plans: <b>10% off</b>.</p><p class="sale-date">Offer ends 12 February 2027</p></div><a class="btn gold" href="https://discord.gg/QAFB4bxq4">View Sale Details ↗</a></div></div></section>
+<section id="seasonal"><div class="wrap">
+<div class="section-head"><div class="kicker">Limited-time worlds</div><h2>Seasonal events & chronicles</h2><p>Special event experiences add new goals and collectibles to the regular VOID CORE ecosystem.</p></div>
+<div class="season"><article class="card"><div class="icon">❄️</div><h3>Christmas Chronicles</h3><p>Explore the seasonal event with Snowflakes, event hunts, collectible rarities, mystery boxes, quests, special keys and themed rewards while the event is active.</p><ul><li>Seasonal currency and exchange system</li><li>Collectible items with different rarities</li><li>Event quests and unlockable worlds</li><li>Limited-time event commands and collection tracking</li></ul><span class="label">SEASONAL EVENT</span></article><div class="card season-art"><div>❄️<br><span style="font-size:1.1rem;letter-spacing:2px;font-weight:900">CHRISTMAS<br>CHRONICLES</span><br>🎁✨</div></div></div>
+</div></section>
+<section id="commands"><div class="wrap">
+<div class="section-head"><div class="kicker">Command directory</div><h2>Find your next command.</h2><p>Browse common commands by category. Availability can depend on permissions and active events.</p></div>
+<div class="command-tools"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="economy">Economy</button><button class="filter" data-filter="collection">Collection</button><button class="filter" data-filter="premium">Membership</button><button class="filter" data-filter="moderation">Server Tools</button><button class="filter" data-filter="seasonal">Seasonal</button></div>
+<div class="commands" id="commandList">
+<div class="cmd" data-cat="economy"><code>!start</code><span>Get started with VOID CORE</span></div>
+<div class="cmd" data-cat="economy"><code>!daily</code><span>Claim daily rewards</span></div>
+<div class="cmd" data-cat="economy"><code>!hunt</code><span>Explore the hunt feature</span></div>
+<div class="cmd" data-cat="economy"><code>!bal</code><span>Check your economy balance</span></div>
+<div class="cmd" data-cat="collection"><code>!zoo</code><span>View your collection</span></div>
+<div class="cmd" data-cat="collection"><code>!profile</code><span>View your regular profile</span></div>
+<div class="cmd" data-cat="premium"><code>!pprofile</code><span>Open your Premium profile</span></div>
+<div class="cmd" data-cat="premium"><code>!images</code><span>Premium avatar & banner gallery</span></div>
+<div class="cmd" data-cat="moderation"><code>!automod setup</code><span>Configure AutoMod (authorized staff)</span></div>
+<div class="cmd" data-cat="moderation"><code>!notifications</code><span>View bot notifications</span></div>
+<div class="cmd" data-cat="seasonal"><code>!xcollection</code><span>View seasonal collectibles</span></div>
+<div class="cmd" data-cat="seasonal"><code>!xhunt</code><span>Explore the seasonal hunt</span></div>
+</div>
+<div class="permission"><b>Command note:</b> This directory is an informational guide, not a live command validator. Some commands may require a membership, staff permission or an active seasonal event.</div>
+</div></section>
+<section><div class="wrap">
+<div class="section-head"><div class="kicker">Get started</div><h2>Join the VOID CORE community.</h2><p>No website account required. Browse the website freely, invite the bot and explore its public features in Discord.</p></div>
+<div class="steps"><div class="step"><b>STEP 01</b><h3>Invite the bot</h3><p>Add VOID CORE to your Discord server using the invite link.</p></div><div class="step"><b>STEP 02</b><h3>Explore public features</h3><p>Try economy, hunting, collections, profiles and available events.</p></div><div class="step"><b>STEP 03</b><h3>Set up your server</h3><p>Authorized staff can configure supported server tools and AutoMod.</p></div></div>
+<div class="actions" style="margin-top:24px"><a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1549015130853871656">＋ Add VOID CORE</a><a class="btn" href="https://discord.gg/QAFB4bxq4">Join Support Server ↗</a></div>
+</div></section>
+<section id="faq"><div class="wrap"><div class="section-head"><div class="kicker">Help centre</div><h2>Frequently asked questions</h2></div><div class="faq">
+<details><summary>Do I need to log in to this website?</summary><p>No. The website is public and does not currently include Discord login, account linking or a server dashboard.</p></details>
+<details><summary>Can regular members use VOID CORE?</summary><p>Yes. Public commands and features are available to regular members, subject to the permissions configured in the Discord server. Plus and Premium add optional membership benefits.</p></details>
+<details><summary>Who can run !automod setup?</summary><p>Only the server owner or trusted staff with appropriate server-management permissions should be able to configure AutoMod. Regular members should not be able to change server-wide moderation settings.</p></details>
+<details><summary>How do I use Premium image gallery?</summary><p>Members with active Premium access can use !images to view the five-avatar and five-banner gallery.</p></details>
+<details><summary>How do I buy Plus or Premium?</summary><p>Visit the official support server to confirm available payment methods, current offers and membership activation details. This website does not take payments.</p></details>
+<details><summary>Are the prices automatically connected to the bot?</summary><p>No. Prices on this website are display information. Membership activation and payment verification must be handled through the bot's authorized process.</p></details>
+<details><summary>Where can I get help?</summary><p>Join the official VOID CORE support server and follow its support instructions.</p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>◈ VOID CORE</strong><br>Your community. Your adventure. Your core.</div><div>© 2027 VOID CORE · Not affiliated with Discord.<br>Public information website · No login · No payment checkout.</div><div><a href="https://discord.gg/QAFB4bxq4">Support ↗</a><br><a href="https://discord.com/oauth2/authorize?client_id=1549015130853871656">Invite Bot ↗</a></div></div></footer>
+<script>
+const filters=[...document.querySelectorAll('.filter')],commands=[...document.querySelectorAll('.cmd')];
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===btn));const f=btn.dataset.filter;commands.forEach(c=>c.hidden=!(f==='all'||c.dataset.cat===f));}));
+</script>
+</body></html>
